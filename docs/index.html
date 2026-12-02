@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hashfall: watch a password hash fall</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>hashfall</h1>
+  <p class="lead">Type a password. Watch how fast it falls when it's stored as a fast hash (SHA-256),
+  and how the same password holds when it's stored properly (PBKDF2). Everything runs in your browser.</p>
+
+  <div class="note">Educational. It only attacks a hash of the password <em>you type here</em>. It can't touch any real account or website.</div>
+
+  <section class="card">
+    <label for="pw">Password to test</label>
+    <input id="pw" value="hunter2" autocomplete="off" spellcheck="false">
+    <div class="attack">
+      <label><input type="radio" name="mode" value="dict" checked> Common-password list</label>
+      <label><input type="radio" name="mode" value="brute"> Brute force (lowercase + digits)</label>
+    </div>
+    <button id="go" class="primary">Attack both</button>
+  </section>
+
+  <div class="cols">
+    <section class="card result" id="fastCard">
+      <h2>Stored as SHA-256 <span class="tag bad">fast hash</span></h2>
+      <code id="fastHash"></code>
+      <div class="big" id="fastStatus">—</div>
+      <div class="meter"><span id="fastBar"></span></div>
+      <p class="line" id="fastLine"></p>
+    </section>
+    <section class="card result" id="slowCard">
+      <h2>Stored as PBKDF2 <span class="tag ok">slow hash</span></h2>
+      <code id="slowHash"></code>
+      <div class="big" id="slowStatus">—</div>
+      <div class="meter"><span id="slowBar"></span></div>
+      <p class="line" id="slowLine"></p>
+    </section>
+  </div>
+
+  <p class="verdict" id="verdict"></p>
+
+  <details>
+    <summary>Why the difference?</summary>
+    <p>A fast hash (MD5, SHA-1, SHA-256) is designed to be computed millions of times a second — which is
+    exactly what an attacker with a stolen password database wants. A slow hash (bcrypt, scrypt, PBKDF2,
+    argon2) is deliberately expensive and uses a unique salt per password, so every single guess costs real
+    time and the same guess can't be reused across accounts. That's the whole game.</p>
+    <p>There's a command-line version with MD5, scrypt, mask and dictionary attacks: <code>python -m hashfall demo</code>.</p>
+  </details>
+
+  <footer>Same attack logic as the <code>hashfall</code> CLI. <a href="https://github.com/zetatg/hashfall">Source</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
